@@ -1,105 +1,178 @@
-Hospital Linen Inventory & Laundry Tracker
+<div align="center">
 
-1. Project Overview
+# 🏥 Hospital Linen Inventory & Laundry Tracker
 
-Hospital Linen Inventory & Laundry Tracker is a C++ based console application developed to manage and monitor linen stock in different hospital wards.
+### A C++ Console-Based Inventory Management System
 
-The application helps track linen sets sent to and received from the laundry department. It maintains available stock, calculates the total number of linen sets currently in laundry, and identifies wards where the available stock is below the minimum required par level.
+**Track • Manage • Monitor • Report**
 
-This project demonstrates the practical implementation of Object-Oriented Programming (OOP) concepts and file handling in C++.
+A simple solution to manage hospital linen stock across wards and track laundry movements.
 
-2. Objectives
+![Language](https://img.shields.io/badge/Language-C%2B%2B-blue?style=for-the-badge&logo=cplusplus)
+![Platform](https://img.shields.io/badge/Platform-Console-lightgrey?style=for-the-badge)
+![Project](https://img.shields.io/badge/Project-OOP%20Based-purple?style=for-the-badge)
+![Status](https://img.shields.io/badge/Status-Academic%20Project-success?style=for-the-badge)
 
-- To maintain linen stock records for different hospital wards.
-- To track linen sets sent to and received from the laundry department.
-- To maintain the total number of linen sets currently in laundry.
-- To identify wards having stock below the minimum par level.
-- To store linen movement records in a text file.
+</div>
 
-3. Key Features
+---
 
-1. Linen Stock Management: Maintains available linen stock for different categories and wards.
-2. Send Linen to Laundry: Allows users to send linen sets from a ward to the laundry department.
-3. Receive Linen from Laundry: Updates available stock when linen sets are returned.
-4. Total Laundry Tracking: Displays the total number of linen sets currently in laundry using a static data member.
-5. Stock Report: Displays the current stock details of linen categories.
-6. Below Par Level Report: Identifies linen categories whose available stock is below the minimum par level.
-7. File Handling: Stores records of linen movements in a text file named "movement.txt".
-8. Menu-Driven Interface: Provides different options to manage linen inventory through a console menu.
+## 📌 About The Project
 
-4. Technologies Used
+The **Hospital Linen Inventory & Laundry Tracker** is a menu-driven C++ application designed to manage linen stock in different hospital wards.
 
-- Programming Language: C++
-- Application Type: Console-Based Application
-- File Handling: C++ File Handling
-- Development Environment: C++ Compiler
-- Version Control: GitHub
+Hospitals use different types of linen, such as bedsheets, towels, and pillow covers. During daily operations, some linen is sent to the laundry and later returned. This project tracks available stock, linen sent for washing, and the minimum stock level (**Par Level**) required in each ward.
 
-5. OOP Concepts Used
+It also records every send/receive movement in a text file for a simple movement history.
 
-- Classes and Objects: Used to organize the project into Linen, Ward, and LaundryDesk classes.
-- Constructors: Used to initialize linen objects.
-- Static Data Members: Used to maintain the total number of linen sets in laundry.
-- Static Member Functions: Used to display the total laundry count.
-- Constant Data Members: Used to maintain a fixed par level for each linen object.
-- Constant Member Functions: Used to display stock information and check below-par stock.
-- Array of Objects: Used to manage multiple linen categories.
-- Encapsulation: Used to keep data members private and access them through public member functions.
+## ✨ Key Features
 
-6. Project Structure
+| Feature | Description |
+|---|---|
+| 📦 Stock Management | View available and laundry stock for each linen category and ward. |
+| 🧺 Send to Laundry | Move linen sets from ward stock to laundry stock. |
+| ♻️ Receive from Laundry | Add returned linen sets back to available stock. |
+| 📊 Laundry Tracking | Display the total number of sets currently in laundry. |
+| 🚨 Below-Par Report | Identify wards whose available stock is below the required Par Level. |
+| 📝 Movement History | Append send/receive records to `movement.txt`. |
+| 🖥️ Menu-Driven Interface | Perform operations through a simple console menu. |
 
-Hospital-Management-system/
-│
-├── main.cpp
-├── README.md
-└── movement.txt
+## 🔄 How The Project Works
 
-File Description:
+1. The program creates linen records for different wards and categories.
+2. The user selects an operation from the menu.
+3. When linen is sent to laundry, available stock decreases and laundry stock increases.
+4. When linen is received, available stock increases and laundry stock decreases.
+5. The total laundry count is updated.
+6. Each movement is appended to `movement.txt`.
+7. The below-par report checks whether a ward has less stock than its required Par Level.
 
-- "main.cpp" – Contains the complete C++ source code.
-- "README.md" – Contains project documentation and instructions.
-- "movement.txt" – Automatically created when a linen movement is recorded and stores movement details.
+```text
+                 ┌──────────────────────┐
+                 │        Start         │
+                 └──────────┬───────────┘
+                            │
+                 ┌──────────▼───────────┐
+                 │ Create Linen Records │
+                 └──────────┬───────────┘
+                            │
+                 ┌──────────▼───────────┐
+                 │    Display Menu      │
+                 └──────────┬───────────┘
+                            │
+             ┌──────────────┼──────────────┐
+             │              │              │
+       Send to Laundry  Receive Linen  View Reports
+             │              │              │
+             └──────────────┼──────────────┘
+                            │
+                 ┌──────────▼───────────┐
+                 │ Update Stock & File │
+                 └──────────┬───────────┘
+                            │
+                 ┌──────────▼───────────┐
+                 │   Continue / Exit    │
+                 └──────────────────────┘
+```
 
-7. How to Run the Project
+## 🧠 OOP Concepts Used
 
-1. Open the "main.cpp" file in any C++ compiler.
-2. Compile and run the program.
-3. The main menu will be displayed on the console.
-4. Select the required operation from the menu.
-5. Enter the linen category index and quantity when prompted.
-6. View the updated stock details and reports.
+| Concept | How It Is Used |
+|---|---|
+| **Classes & Objects** | `Linen`, `Ward`, and `LaundryDesk` organize the program structure. |
+| **Constructor** | Initializes linen category, ward name, stock, and Par Level. |
+| **Constant Data Member** | `const int parLevel` keeps the Par Level fixed after object creation. |
+| **Static Data Member** | `static int totalLaundry` maintains a shared count of linen sets in laundry. |
+| **Static Member Function** | Displays the shared total laundry count. |
+| **Const Member Functions** | `showStock()` and `isBelowPar()` perform read-only operations. |
+| **Array of Objects** | Stores multiple linen records in one array. |
+| **Encapsulation** | Data members are private and accessed through public member functions. |
+| **File Handling** | `ofstream` with `ios::app` stores movement records in a text file. |
 
-8. Sample Menu
+## 🛠️ Technologies Used
 
-===== Hospital Linen Inventory & Laundry Tracker =====
+- **Programming Language:** C++
+- **Concepts:** Object-Oriented Programming (OOP)
+- **File Handling:** C++ `ofstream`
+- **Data Storage:** Text file (`movement.txt`)
+- **Interface:** Command-Line / Console
+
+## 🖥️ Main Menu
+
+The application provides a menu similar to the following:
+
+```text
+========== HOSPITAL LINEN INVENTORY SYSTEM ==========
 
 1. Send Linen to Laundry
 2. Receive Linen from Laundry
 3. Show Stock Report
-4. Show Total Laundry Sets
-5. Below Par Level Report
+4. Show Total Linen in Laundry
+5. Show Below-Par Report
 6. Exit
 
 Enter your choice:
+```
 
-9. File Handling
+## 📂 Project Structure
 
-The project uses C++ file handling through the "ofstream" class.
+```text
+Hospital-Management-system/
+│
+├── main.cpp        # Main C++ source code
+├── README.md       # Project documentation
+└── movement.txt    # Created automatically when a movement is recorded
+```
 
-The "movement.txt" file stores records whenever linen sets are sent to or received from the laundry department.
+> **Note:** `movement.txt` is created in the program's working directory when the first send/receive operation is recorded. New records are appended, so earlier entries are not overwritten.
 
-The records are appended to the file so that previous movement entries are preserved.
+## ▶️ How To Run
 
-10. Conclusion
+1. Clone or download this repository.
+2. Open the project folder.
+3. Compile `main.cpp` using a C++ compiler.
+4. Run the generated program.
 
-The Hospital Linen Inventory & Laundry Tracker provides a simple console-based solution for managing hospital linen stock and tracking laundry movements.
+**Compile:**
+```bash
+g++ -std=c++17 main.cpp -o hospital_linen
+```
 
-It demonstrates the practical use of classes, objects, constructors, static members, constant members, arrays of objects, encapsulation, and file handling in C++.
+**Run on Windows:**
+```bash
+hospital_linen.exe
+```
 
-Developed By
+**Run on Linux / macOS:**
+```bash
+./hospital_linen
+```
 
-Student Name: Nisha Karamchandani
+You can also run the code in an online C++ compiler that supports C++17.
 
-Course: B.Tech – Computer Science and Engineering
+## 📝 File Handling
 
-Project: Hospital Linen Inventory & Laundry Tracker
+The program records linen movements in `movement.txt`.
+
+- Sending linen to laundry adds a movement record.
+- Receiving linen from laundry adds another movement record.
+- `ios::app` opens the file in append mode, so new records are added at the end instead of replacing existing records.
+
+## 🎯 Project Objective
+
+The main objective is to demonstrate how C++ OOP concepts and basic file handling can be used to solve a practical inventory-tracking problem in a hospital environment.
+
+## 👩‍💻 Developed By
+
+**Nisha Karamchandani**  
+B.Tech – Computer Science & Engineering
+
+---
+
+<div align="center">
+
+### ⭐ Thank you for visiting this repository!
+
+*Built as an academic project to practice C++ and Object-Oriented Programming.*
+
+</div>
